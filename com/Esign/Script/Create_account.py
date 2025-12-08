@@ -87,7 +87,7 @@ def test_create_account():
     account_page.open_url(signin_url)
 
     # ENTER RANDOM EMAIL + PASSWORD
-    account_page.enter_signin_email()
+    account_page.enter_signin_email(signup_email)
     account_page.enter_signin_password(signup_password)
     account_page.click_SignIN()
 
@@ -213,7 +213,7 @@ def test_create_account():
     account_page.set()
     account_page.next()
     account_page.save1()
-
+    account_page.logout_user()
     time.sleep(15)
 
 

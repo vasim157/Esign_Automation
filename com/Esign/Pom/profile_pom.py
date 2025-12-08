@@ -53,17 +53,21 @@ class profile(BaseClass):
         self.click(self.Set_Save_profile)
 
     def enter_business_Firstname1(self, FirstName):
-        element = self.driver.find_element(By.NAME, "firstname")
+        element = self.wait_visible(self.FIRST_NAME1)
         element.clear()
         element.send_keys(FirstName)
+        # return self.wait.until(EC.visibility_of_element_located(FirstName))
+        # element = self.driver.find_element(By.NAME, "firstname")
+        # element.clear()
+        # element.send_keys(FirstName)
 
     def enter_business_Lastname2(self, LastName):
-        element = self.driver.find_element(By.NAME, "lastname")
+        element = self.wait_visible(self.LAST_NAME1)
         element.clear()
         element.send_keys(LastName)
 
     def click_save_profile(self):
-        self.click(self.Save_profile)
+        self.wait_visible(self.Save_profile).click()
 
     # def change_password(self):
     #     self.click(self.Change_password)

@@ -37,16 +37,18 @@ def generate_random_user():
     first_name = random.choice(first_names)
     last_name = random.choice(last_names)
 
-    # # Random Phone Number (10 digits, starting with 9/8/7/6)
-    # first_digit = random.choice(['9', '8', '7', '6'])
-    # remaining_digits = ''.join([str(random.randint(0, 9)) for _ in range(9)])
-    # phone = first_digit + remaining_digits
+    # Random Phone Number (10 digits, starting with 9/8/7/6)
+    first_digit = random.choice(['9', '8', '7', '6'])
+    remaining_digits = ''.join([str(random.randint(0, 9)) for _ in range(9)])
+    phone = first_digit + remaining_digits
 
     # Random Company Name
     companies = ["TechSolutions", "GlobalCorp", "InnovateX", "BrightSoft", "NextGen", "AlphaSystems"]
     company = random.choice(companies)
 
-    return first_name, last_name, company
+
+
+    return first_name, last_name, phone, company
 
 def generate_random_phone():
 

@@ -34,6 +34,7 @@ def change_password():
     time.sleep(5)
     c_password.Updatepassword()
     time.sleep(5)
+    c_password.take_screenshot("change_password.png")
 
     # ★★★ SAVE NEW PASSWORD INTO EXCEL ★★★
     update_password_in_excel(email, signup_password)

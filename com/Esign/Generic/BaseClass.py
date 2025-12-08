@@ -1,3 +1,5 @@
+import os
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -7,7 +9,9 @@ class BaseClass:
 
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 20)
+        self.wait = WebDriverWait(driver, 50)
+
+
 
     # ===============================
     # Element Finders
@@ -50,4 +54,19 @@ class BaseClass:
         return self.wait.until(EC.visibility_of_element_located(locator))
 
     def take_screenshot(self, filename="screenshot.png"):
-        self.driver.save_screenshot(filename)
+        # self.driver.save_screenshot(filename)
+        # Save screenshot in the same path where script runs
+        # Folder where screenshot should be saved
+        folder_path = r"C:\Users\Amp Guest\PycharmProjects\Esign_Project\com\Esign\Data\Image"
+
+        # Create folder if not exists
+        os.makedirs(folder_path, exist_ok=True)
+
+        # Full file path (folder + filename)
+        file_path = os.path.join(folder_path, filename)
+
+        # Save screenshot
+        self.driver.save_screenshot(file_path)
+
+        print(f"Screenshot saved at: {file_path}")
+        return file_path

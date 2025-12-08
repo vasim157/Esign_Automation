@@ -44,6 +44,8 @@ class CreateAccountPage(BaseClass):
     SET_SAVE_BTN = (By.CSS_SELECTOR, "button.cropped_image_first_time")
     NEXT_STEP = (By.XPATH, "//button[@id='nxt2']")
     save_sign = (By.NAME, "save_signature")
+    logout = (By.LINK_TEXT, "Logout")
+
 
 
     #Scroller
@@ -208,5 +210,8 @@ class CreateAccountPage(BaseClass):
 
     def save1(self):
         self.click(self.save_sign)
+
+    def logout_user(self):
+        self.click(self.logout)
 
 

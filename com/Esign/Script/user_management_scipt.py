@@ -51,6 +51,8 @@ def Add_subuser():
 
     add_user.click_invite()
     time.sleep(5)
+    add_user.take_screenshot("added_subuser.png")
+
 if __name__ == "__main__":
     Add_subuser()
 

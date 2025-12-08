@@ -44,11 +44,12 @@ def profile_login():
     last_name1 = user_list[1]
 
     profile_page.enter_business_Firstname1(first_name1)
-    time.sleep(5)
+    # time.sleep(5)
     profile_page.enter_business_Lastname2(last_name1)
     time.sleep(5)
     profile_page.click_save_profile()
-    time.sleep(5)
+    profile_page.take_screenshot("profile.png")
+    # time.sleep(5)
 
     print("Profile has been successfully Updated.")
 if __name__ == "__main__":
